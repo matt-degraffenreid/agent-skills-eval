@@ -162,7 +162,7 @@
                 <div class="ns-step__content">
                   <h3 class="ns-title">Clone and verify the installation</h3>
                   <p class="ns-step__note">
-                    Clone the repository, compile all Python modules without bytecode files, and run the 26 unit tests.
+                    Clone the repository, check all Python modules with <code class="ns-inline-code">py_compile</code>, and run the 26 unit tests.
                   </p>
                   <div class="ns-codeblock">
                     <div class="ns-codeblock__bar">
@@ -279,7 +279,7 @@ python3 -B scripts/eval_skills.py run \
               <li class="ns-step">
                 <span class="ns-step__num">05</span>
                 <div class="ns-step__content">
-                  <h3 class="ns-title">Optional: run with a live provider adapter</h3>
+                  <h3 class="ns-title">Optional: Run with a live provider adapter</h3>
                   <p class="ns-step__note">
                     Select a provider chip to update the <code class="ns-inline-code">run</code> command and its runtime summary. All subprocess adapters execute with scrubbed environments.
                   </p>
@@ -516,7 +516,7 @@ python3 -B scripts/eval_skills.py run \
 
                 <div class="ns-codeblock">
                   <div class="ns-codeblock__bar">
-                    <span class="ns-codeblock__lang">evals/evals.json (minimal excerpt)</span>
+                    <span class="ns-codeblock__lang">evals/evals.json (minimal valid suite)</span>
                     <button
                       type="button"
                       class="ns-btn ns-btn--outlined ns-btn--compact"
@@ -528,22 +528,30 @@ python3 -B scripts/eval_skills.py run \
                   </div>
                   <pre class="ns-codeblock__pre"><code id="snippet-evals-json">{
   "schema_version": "1.0.0",
-  "skill": "SKILL_NAME",
+  "skill": "example-skill",
   "domain": "default",
   "capability_gap": "Describe the recurring baseline failure this skill fixes.",
   "budgets": {
     "max_token_ratio": 1.35,
     "max_duration_ratio": 1.4,
     "max_fpr": 0.1,
-    "min_pass_rate_lift": 0.05
+    "min_pass_rate_lift": 0.05,
+    "max_skill_lines": 200
   },
-  "triggers": [],
+  "triggers": [
+    { "id": "t_exp", "quadrant": "explicit", "prompt": "Use example-skill to build result.json.", "should_trigger": true, "rationale": "Names the skill directly." },
+    { "id": "t_imp", "quadrant": "implicit", "prompt": "Summarize the inputs into result.json.", "should_trigger": true, "rationale": "Matches core task without naming skill." },
+    { "id": "t_ctx", "quadrant": "contextual", "prompt": "Prepare the release summary file in outputs/.", "should_trigger": true, "rationale": "Matches repository workflow context." },
+    { "id": "t_neg", "quadrant": "negative", "prompt": "Format this Dockerfile for production.", "should_trigger": false, "rationale": "Unrelated task domain." }
+  ],
   "evals": [
     {
       "id": "smoke_case",
       "title": "Produce expected output file",
       "goal_category": "outcome",
       "prompt": "Write the summary to outputs/result.json.",
+      "preconditions": ["Clean working directory."],
+      "postconditions": ["outputs/result.json exists."],
       "split": "dev",
       "assertions": [
         { "id": "has_file", "type": "file_exists", "path": "result.json" }
@@ -552,6 +560,9 @@ python3 -B scripts/eval_skills.py run \
   ]
 }</code></pre>
                 </div>
+                <p class="ns-step__note">
+                  Replace <code class="ns-inline-code">example-skill</code> with your lowercase kebab-case skill directory name. Add at least three eval cases spanning two <code class="ns-inline-code">goal_category</code> values to pass <code class="ns-inline-code">validate --strict</code> for <code class="ns-inline-code">L2</code>.
+                </p>
               </div>
             </div>
 

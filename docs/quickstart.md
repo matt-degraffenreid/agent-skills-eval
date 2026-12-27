@@ -34,8 +34,9 @@ python3 -B -m py_compile scripts/eval_skills.py scripts/eval_lib/*.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-Passing `-B` keeps `__pycache__` directories out of your working tree. All 26
-tests finish without network calls.
+Passing `-B` stops Python from writing bytecode on import during unit tests and
+CLI runs. The `py_compile` check writes `.pyc` files under `__pycache__/`, which
+`.gitignore` excludes. All 26 tests finish without network calls.
 
 ## Validate bundled example suites
 
