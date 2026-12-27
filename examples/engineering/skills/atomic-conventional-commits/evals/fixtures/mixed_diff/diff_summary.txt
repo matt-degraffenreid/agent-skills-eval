@@ -1,0 +1,5 @@
+Modified files:
+- src/billing/tax.py (fix rounding for zero-rate invoices)
+- tests/billing/test_tax.py (add regression test for zero-rate rounding)
+- package-lock.json (regenerated after minor patch bump)
+- docs/billing.md (document zero-rate tax behavior)

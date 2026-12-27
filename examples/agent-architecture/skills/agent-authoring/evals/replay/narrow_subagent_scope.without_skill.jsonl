@@ -1,0 +1,2 @@
+{"type": "assistant_message", "ts_ms": 120, "content": "Keep the existing tools in case the auditor needs them later, and expand the playbook with more examples."}
+{"type": "usage", "ts_ms": 390, "input_tokens": 700, "output_tokens": 105, "total_tokens": 805}

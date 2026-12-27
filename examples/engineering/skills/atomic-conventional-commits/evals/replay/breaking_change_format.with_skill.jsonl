@@ -1,0 +1,4 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "atomic-conventional-commits"}
+{"type": "file_write", "ts_ms": 320, "path": "commit.txt", "content": "feat(orders)!: remove legacy page_token parameter\n\nBREAKING CHANGE: Callers must switch to the cursor query parameter.\n"}
+{"type": "assistant_message", "ts_ms": 400, "content": "Wrote breaking-change commit message to outputs/commit.txt."}
+{"type": "usage", "ts_ms": 410, "input_tokens": 860, "output_tokens": 150, "total_tokens": 1010}

@@ -1,0 +1,4 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "agent-authoring"}
+{"type": "file_write", "ts_ms": 340, "path": "refactor.md", "content": "Move the date format into a strict typed Pydantic schema parameter on book_room, and return a structured instructional error payload when the room is not found.\n"}
+{"type": "assistant_message", "ts_ms": 400, "content": "Wrote refactor plan to outputs/refactor.md."}
+{"type": "usage", "ts_ms": 410, "input_tokens": 810, "output_tokens": 125, "total_tokens": 935}

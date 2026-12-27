@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/grading.schema.json",
+  "title": "Merged Trial Grading Report",
+  "description": "Combined Layer A (deterministic) and optional Layer B (qualitative rubric) grading result for one trial arm.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "eval_id",
+    "trial",
+    "arm",
+    "passed",
+    "deterministic_pass_rate",
+    "assertion_results"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "eval_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "arm": {
+      "type": "string",
+      "enum": [
+        "with_skill",
+        "without_skill"
+      ]
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "security_failed": {
+      "type": "boolean"
+    },
+    "deterministic_pass_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "assertion_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "passed",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "evidence_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "missing_quotes"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "missing_quotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

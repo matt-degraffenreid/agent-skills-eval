@@ -1,0 +1,52 @@
+name: Evaluate Agent Skills Framework
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval-static-and-replay:
+    name: Static Checks, Unit Tests & Example Replay Evals
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Compile Python modules
+        run: python3 -B -m py_compile scripts/eval_skills.py scripts/eval_lib/*.py
+
+      - name: Run unit tests
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Validate example eval suites and security gates
+        run: python3 -B scripts/eval_skills.py validate --repo examples --strict --security
+
+      - name: Run offline replay benchmarks for example skills
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for suite in examples/*/skills/*/evals/evals.json; do
+            skill_dir="$(dirname "$(dirname "$suite")")"
+            if [ -d "$skill_dir/evals/replay" ]; then
+              skill="$(basename "$skill_dir")"
+              echo "::group::Replay eval: $skill"
+              python3 -B scripts/eval_skills.py run \
+                --repo examples \
+                --skill "$skill" \
+                --provider replay \
+                --trials 1
+              echo "::endgroup::"
+            fi
+          done
+
+      - name: Publish example L1-L5 scorecard to step summary
+        run: python3 -B scripts/eval_skills.py score --repo examples --all --markdown >> "$GITHUB_STEP_SUMMARY"

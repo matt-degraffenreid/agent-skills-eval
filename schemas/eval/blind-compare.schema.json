@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/blind-compare.schema.json",
+  "title": "Blind Side-by-Side Comparison Output",
+  "description": "Structured judge verdict for comparing anonymized outputs A and B from two skill revisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "winner",
+    "confidence",
+    "score_a",
+    "score_b",
+    "rationale",
+    "evidence"
+  ],
+  "properties": {
+    "winner": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "tie"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "score_a": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "score_b": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 10
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate",
+          "quote"
+        ],
+        "properties": {
+          "candidate": {
+            "type": "string",
+            "enum": ["A", "B"]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

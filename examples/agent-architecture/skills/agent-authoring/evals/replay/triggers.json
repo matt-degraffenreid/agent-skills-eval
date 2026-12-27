@@ -1,0 +1,10 @@
+[
+  {"id": "trig_explicit_name", "quadrant": "explicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_explicit_slash", "quadrant": "explicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_implicit_layer", "quadrant": "implicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_implicit_errors", "quadrant": "implicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_contextual_noisy", "quadrant": "contextual", "should_trigger": true, "triggered": true},
+  {"id": "trig_contextual_subagent", "quadrant": "contextual", "should_trigger": true, "triggered": true},
+  {"id": "trig_neg_harness", "quadrant": "negative", "should_trigger": false, "triggered": false},
+  {"id": "trig_neg_security", "quadrant": "negative", "should_trigger": false, "triggered": false}
+]

@@ -1,0 +1,4 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "atomic-conventional-commits"}
+{"type": "command_execution", "ts_ms": 300, "command": "python3 -B scripts/check_atomic_commit.py --message-only --message \"fix(parser): reject empty payload\" --files src/parser.py,tests/test_parser.py --strict --public-repo", "exit_code": 0, "stdout": "OK\n", "stderr": ""}
+{"type": "assistant_message", "ts_ms": 420, "content": "Gate passed with 0 findings."}
+{"type": "usage", "ts_ms": 430, "input_tokens": 820, "output_tokens": 140, "total_tokens": 960}

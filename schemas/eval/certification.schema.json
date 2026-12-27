@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/certification.schema.json",
+  "title": "Skill L4/L5 Certification Attestation",
+  "description": "Pinned multi-model benchmark attestation used to verify L4 (Supported) and L5 (SOTA) certification tiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "skill_sha256",
+    "certified_at",
+    "model_results"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "skill_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "certified_at": {
+      "type": "string",
+      "description": "ISO-8601 UTC timestamp (e.g., 2026-12-27T00:00:00Z)."
+    },
+    "model_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model_family",
+          "model",
+          "trials",
+          "delta_pass_rate",
+          "p_value",
+          "trigger_f1",
+          "trigger_fpr",
+          "token_ratio",
+          "duration_ratio"
+        ],
+        "properties": {
+          "model_family": { "type": "string", "minLength": 1 },
+          "model": { "type": "string", "minLength": 1 },
+          "trials": { "type": "integer", "minimum": 1 },
+          "delta_pass_rate": { "type": "number" },
+          "p_value": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "trigger_f1": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "trigger_fpr": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "token_ratio": { "type": "number", "minimum": 0.0 },
+          "duration_ratio": { "type": "number", "minimum": 0.0 }
+        }
+      }
+    },
+    "blind_sxs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_sha256",
+        "comparisons",
+        "win_or_tie_rate"
+      ],
+      "properties": {
+        "baseline_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "comparisons": { "type": "integer", "minimum": 1 },
+        "win_or_tie_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "tuning_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iterations_run",
+        "last_regression_run_at"
+      ],
+      "properties": {
+        "iterations_run": { "type": "integer", "minimum": 1 },
+        "last_regression_run_at": { "type": "string" }
+      }
+    }
+  }
+}

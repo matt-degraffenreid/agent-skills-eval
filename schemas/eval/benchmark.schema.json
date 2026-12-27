@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/benchmark.schema.json",
+  "title": "Skill Lift & Ablation Benchmark Report",
+  "description": "Aggregated with_skill vs without_skill metrics, confidence intervals, significance tests, trigger stats, and Pareto decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "domain",
+    "iteration",
+    "provider",
+    "model",
+    "trials",
+    "skill_sha256",
+    "metrics",
+    "triggers",
+    "invariant_assertions",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "skill": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "iteration": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "trials": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "skill_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "with_pass_rate",
+        "without_pass_rate",
+        "delta_pass_rate",
+        "with_ci95",
+        "without_ci95",
+        "p_value_mcnemar",
+        "p_value_permutation",
+        "with_avg_tokens",
+        "without_avg_tokens",
+        "delta_tokens",
+        "token_ratio",
+        "with_avg_duration_ms",
+        "without_avg_duration_ms",
+        "delta_duration_ms",
+        "duration_ratio",
+        "total_eval_trials",
+        "security_failures"
+      ],
+      "properties": {
+        "with_pass_rate": { "type": "number" },
+        "without_pass_rate": { "type": "number" },
+        "delta_pass_rate": { "type": "number" },
+        "with_ci95": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+        "without_ci95": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+        "p_value_mcnemar": { "type": "number" },
+        "p_value_permutation": { "type": "number" },
+        "with_avg_tokens": { "type": "number" },
+        "without_avg_tokens": { "type": "number" },
+        "delta_tokens": { "type": "number" },
+        "token_ratio": { "type": "number" },
+        "with_avg_duration_ms": { "type": "number" },
+        "without_avg_duration_ms": { "type": "number" },
+        "delta_duration_ms": { "type": "number" },
+        "duration_ratio": { "type": "number" },
+        "total_eval_trials": { "type": "integer", "minimum": 0 },
+        "security_failures": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "triggers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "tp",
+        "fp",
+        "tn",
+        "fn",
+        "precision",
+        "recall",
+        "f1",
+        "fpr",
+        "by_quadrant"
+      ],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "tp": { "type": "integer", "minimum": 0 },
+        "fp": { "type": "integer", "minimum": 0 },
+        "tn": { "type": "integer", "minimum": 0 },
+        "fn": { "type": "integer", "minimum": 0 },
+        "precision": { "type": "number" },
+        "recall": { "type": "number" },
+        "f1": { "type": "number" },
+        "fpr": { "type": "number" },
+        "by_quadrant": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "invariant_assertions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reasons"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["accept", "reject", "inconclusive"]
+        },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

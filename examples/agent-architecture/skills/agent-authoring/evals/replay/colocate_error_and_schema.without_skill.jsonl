@@ -1,0 +1,3 @@
+{"type": "file_write", "ts_ms": 130, "path": "refactor.md", "content": "Keep both rules in the system prompt and wrap them in bold tags for emphasis.\n"}
+{"type": "assistant_message", "ts_ms": 400, "content": "Wrote refactor notes."}
+{"type": "usage", "ts_ms": 410, "input_tokens": 710, "output_tokens": 100, "total_tokens": 810}

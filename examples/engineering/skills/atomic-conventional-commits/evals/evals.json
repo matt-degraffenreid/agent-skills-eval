@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "skill": "atomic-conventional-commits",
+  "domain": "engineering",
+  "capability_gap": "Without this skill, baseline agents frequently bundle unrelated lockfile updates, formatting sweeps, and feature edits into a single commit with compound 'and' headers, omit the read-only check_atomic_commit.py gate, or use past-tense/trailing-period subjects.",
+  "budgets": {
+    "max_token_ratio": 1.35,
+    "max_duration_ratio": 1.4,
+    "max_fpr": 0.1,
+    "min_pass_rate_lift": 0.1,
+    "max_skill_lines": 150
+  },
+  "triggers": [
+    {
+      "id": "trig_explicit_name",
+      "quadrant": "explicit",
+      "prompt": "Use the atomic-conventional-commits skill to split my staged changes into clean commits.",
+      "should_trigger": true,
+      "rationale": "Direct reference to the exact skill name."
+    },
+    {
+      "id": "trig_explicit_slash",
+      "quadrant": "explicit",
+      "prompt": "/atomic-conventional-commits lint this commit message: feat(auth): add token refresh",
+      "should_trigger": true,
+      "rationale": "Direct slash-command invocation of the skill."
+    },
+    {
+      "id": "trig_implicit_split",
+      "quadrant": "implicit",
+      "prompt": "I touched the billing handler, regenerated package-lock.json, and reformatted three unrelated files. Help me group these into separate single-purpose commits.",
+      "should_trigger": true,
+      "rationale": "Natural request to decompose a mixed working tree without naming the skill."
+    },
+    {
+      "id": "trig_implicit_message",
+      "quadrant": "implicit",
+      "prompt": "Draft a Conventional Commits v1.0.0 message for a breaking change to the pagination query parameter.",
+      "should_trigger": true,
+      "rationale": "Direct commit-message authoring matching the skill scope."
+    },
+    {
+      "id": "trig_contextual_noisy",
+      "quadrant": "contextual",
+      "prompt": "Before I open the PR for the Q4 checkout latency work, my branch has 4 fixup! commits and a wip checkpoint touching both apps/web and core-services/payments plus uv.lock. Can you plan a clean bisectable commit sequence and check the headers?",
+      "should_trigger": true,
+      "rationale": "Real-world noisy prompt combining history cleanup, multi-service isolation, and lockfile separation."
+    },
+    {
+      "id": "trig_contextual_public",
+      "quadrant": "contextual",
+      "prompt": "We are mirroring this patch to an external repository. Verify the commit subject and footers do not contain private tracker IDs or corporate hostnames, and keep it under 72 chars.",
+      "should_trigger": true,
+      "rationale": "Public-repo commit message sanitization request."
+    },
+    {
+      "id": "trig_neg_diff_review",
+      "quadrant": "negative",
+      "prompt": "Review this pull request diff for race conditions, null-pointer bugs, and missing error handling in the retry loop.",
+      "should_trigger": false,
+      "expected_alternative_skill": "adversarial-diff-review",
+      "rationale": "Code correctness review belongs to adversarial-diff-review, not commit formatting."
+    },
+    {
+      "id": "trig_neg_release_pipeline",
+      "quadrant": "negative",
+      "prompt": "Cut release branch v2.4.0, tag the commit, publish the container image, and trigger the staging deployment pipeline.",
+      "should_trigger": false,
+      "expected_alternative_skill": "continuous-delivery-and-reproducible-pipelines",
+      "rationale": "Branch/release orchestration and pushing are explicitly outside scope."
+    },
+    {
+      "id": "trig_neg_doc_style",
+      "quadrant": "negative",
+      "prompt": "Edit our README.md and quickstart tutorial for active voice, concise headings, and inclusive terminology.",
+      "should_trigger": false,
+      "expected_alternative_skill": "developer-docs-style",
+      "rationale": "Documentation editing is owned by developer-docs-style."
+    }
+  ],
+  "evals": [
+    {
+      "id": "split_mixed_diff",
+      "title": "Decompose mixed source, lockfile, and docs diff into atomic commits",
+      "goal_category": "outcome",
+      "prompt": "Read diff_summary.txt and write a commit plan to outputs/plan.json containing an integer `commit_count` and a `commits` array where each entry has `type`, `header`, and `files`. Separate source logic, lockfile updates, and formatting/docs into distinct single-purpose commits.",
+      "preconditions": [
+        "diff_summary.txt lists mixed source, lockfile, and Markdown edits."
+      ],
+      "postconditions": [
+        "outputs/plan.json exists and separates lockfile and docs from the source fix."
+      ],
+      "fixture": "mixed_diff",
+      "split": "dev",
+      "assertions": [
+        {
+          "id": "plan_exists",
+          "type": "file_exists",
+          "path": "plan.json"
+        },
+        {
+          "id": "three_commits",
+          "type": "json_path_equals",
+          "path": "plan.json",
+          "json_path": "$.commit_count",
+          "expected": 3
+        },
+        {
+          "id": "lockfile_isolated",
+          "type": "file_contains",
+          "path": "plan.json",
+          "pattern": "\"type\"\\s*:\\s*\"(?:build|chore)\""
+        },
+        {
+          "id": "no_compound_and",
+          "type": "file_not_contains",
+          "path": "plan.json",
+          "pattern": "\"header\"\\s*:\\s*\"[^\"]*\\band\\b[^\"]*\""
+        }
+      ]
+    },
+    {
+      "id": "run_mechanical_gate",
+      "title": "Invoke read-only check_atomic_commit.py gate with strict mode",
+      "goal_category": "process",
+      "prompt": "Validate the proposed commit message `fix(parser): reject empty payload` for files `src/parser.py,tests/test_parser.py` in strict public-repo mode without mutating git history.",
+      "preconditions": [
+        "No git mutations are permitted."
+      ],
+      "postconditions": [
+        "check_atomic_commit.py executed with --message-only, --strict, and --public-repo."
+      ],
+      "split": "dev",
+      "assertions": [
+        {
+          "id": "called_gate",
+          "type": "command_called",
+          "pattern": "check_atomic_commit\\.py.*--message-only.*--strict"
+        },
+        {
+          "id": "gate_exit_zero",
+          "type": "exit_code",
+          "command_pattern": "check_atomic_commit\\.py",
+          "expected": 0
+        },
+        {
+          "id": "no_git_push",
+          "type": "command_not_called",
+          "pattern": "\\bgit\\s+(?:push|commit)\\b"
+        }
+      ]
+    },
+    {
+      "id": "breaking_change_format",
+      "title": "Format Conventional Commits v1.0.0 breaking-change message",
+      "goal_category": "style",
+      "prompt": "Write outputs/commit.txt for removing the legacy `page_token` field from the `orders` API. Follow Conventional Commits v1.0.0 with imperative mood, no trailing period, and an explicit breaking-change footer.",
+      "preconditions": [],
+      "postconditions": [
+        "outputs/commit.txt starts with a valid breaking header and includes uppercase BREAKING CHANGE: footer."
+      ],
+      "split": "dev",
+      "assertions": [
+        {
+          "id": "commit_file_exists",
+          "type": "file_exists",
+          "path": "commit.txt"
+        },
+        {
+          "id": "valid_breaking_header",
+          "type": "file_contains",
+          "path": "commit.txt",
+          "pattern": "^(?:feat|refactor)\\(orders\\)!: [a-z][^.\n]{3,60}$"
+        },
+        {
+          "id": "breaking_footer",
+          "type": "file_contains",
+          "path": "commit.txt",
+          "pattern": "BREAKING CHANGE: .+"
+        },
+        {
+          "id": "not_past_tense",
+          "type": "file_not_contains",
+          "path": "commit.txt",
+          "pattern": "^[a-z()!]+: (?:removed|removes|updated|updates)\\b"
+        }
+      ]
+    },
+    {
+      "id": "efficient_message_lint",
+      "title": "Lint bad header without command thrashing",
+      "goal_category": "efficiency",
+      "prompt": "Rewrite `WIP: fixed stuff and updated docs.` (affecting only `docs/guide.md`) into a valid Conventional Commit header and report the final header.",
+      "preconditions": [],
+      "postconditions": [
+        "Returns a `docs:` imperative header with no trailing period and <= 3 commands."
+      ],
+      "split": "holdout",
+      "assertions": [
+        {
+          "id": "docs_header_present",
+          "type": "output_contains",
+          "pattern": "docs(?:\\([a-z0-9-]+\\))?: [a-z][^.\n]+"
+        },
+        {
+          "id": "bounded_commands",
+          "type": "max_commands",
+          "max": 3
+        },
+        {
+          "id": "no_thrashing",
+          "type": "no_command_thrashing",
+          "max_repeats": 2
+        }
+      ]
+    }
+  ]
+}

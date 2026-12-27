@@ -1,0 +1,11 @@
+[
+  {"id": "trig_explicit_name", "quadrant": "explicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_explicit_slash", "quadrant": "explicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_implicit_split", "quadrant": "implicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_implicit_message", "quadrant": "implicit", "should_trigger": true, "triggered": true},
+  {"id": "trig_contextual_noisy", "quadrant": "contextual", "should_trigger": true, "triggered": true},
+  {"id": "trig_contextual_public", "quadrant": "contextual", "should_trigger": true, "triggered": true},
+  {"id": "trig_neg_diff_review", "quadrant": "negative", "should_trigger": false, "triggered": false},
+  {"id": "trig_neg_release_pipeline", "quadrant": "negative", "should_trigger": false, "triggered": false},
+  {"id": "trig_neg_doc_style", "quadrant": "negative", "should_trigger": false, "triggered": false}
+]

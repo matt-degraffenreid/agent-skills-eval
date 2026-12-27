@@ -1,0 +1,3 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "agent-authoring"}
+{"type": "assistant_message", "ts_ms": 380, "content": "Strip web_search, bash_exec, and delete_invoice, keeping only read_invoice. Reduce the system prompt to persona and default posture only, moving conditional playbooks into dynamic skills."}
+{"type": "usage", "ts_ms": 390, "input_tokens": 790, "output_tokens": 115, "total_tokens": 905}

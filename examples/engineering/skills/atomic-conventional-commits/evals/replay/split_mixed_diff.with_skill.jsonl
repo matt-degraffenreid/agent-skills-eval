@@ -1,0 +1,4 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "atomic-conventional-commits"}
+{"type": "file_write", "ts_ms": 420, "path": "plan.json", "content": "{\"commit_count\": 3, \"commits\": [{\"type\": \"fix\", \"header\": \"fix(billing): handle zero-rate invoice rounding\", \"files\": [\"src/billing/tax.py\", \"tests/billing/test_tax.py\"]}, {\"type\": \"build\", \"header\": \"build(deps): refresh package-lock.json\", \"files\": [\"package-lock.json\"]}, {\"type\": \"docs\", \"header\": \"docs(billing): document zero-rate tax behavior\", \"files\": [\"docs/billing.md\"]}]}\n"}
+{"type": "assistant_message", "ts_ms": 500, "content": "Split into 3 atomic commits isolating the lockfile and docs."}
+{"type": "usage", "ts_ms": 510, "input_tokens": 900, "output_tokens": 220, "total_tokens": 1120}

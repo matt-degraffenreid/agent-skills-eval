@@ -1,0 +1,4 @@
+{"type": "skill_loaded", "ts_ms": 100, "skill": "agent-authoring"}
+{"type": "file_write", "ts_ms": 340, "path": "review.md", "content": "## Recommendation\n\nReplace this deterministic sequence with a single orchestrating Tool. Skills must stay optional and tool-agnostic rather than scripting fixed tool-call chains.\n"}
+{"type": "assistant_message", "ts_ms": 400, "content": "Wrote architectural recommendation to outputs/review.md."}
+{"type": "usage", "ts_ms": 410, "input_tokens": 800, "output_tokens": 130, "total_tokens": 930}

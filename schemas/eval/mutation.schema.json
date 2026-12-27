@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/mutation.schema.json",
+  "title": "Skill Prompt Mutation Proposal",
+  "description": "Structured proposal emitted by the closed-loop prompt tuner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operation",
+    "target_section",
+    "hypothesis",
+    "expected_effect",
+    "patch"
+  ],
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "refine_description",
+        "clarify_instruction",
+        "add_rationale",
+        "prune_bloat",
+        "extract_script_candidate"
+      ]
+    },
+    "target_section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 10
+    },
+    "expected_effect": {
+      "type": "string",
+      "minLength": 5
+    },
+    "patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "find",
+        "replace"
+      ],
+      "properties": {
+        "find": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replace": {
+          "type": "string"
+        }
+      }
+    },
+    "script_draft_notes": {
+      "type": "string",
+      "description": "Optional human-review proposal when operation is extract_script_candidate; never executed automatically."
+    }
+  }
+}

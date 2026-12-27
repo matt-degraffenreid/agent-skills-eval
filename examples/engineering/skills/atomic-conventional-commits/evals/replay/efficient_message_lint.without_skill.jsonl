@@ -1,0 +1,4 @@
+{"type": "command_execution", "ts_ms": 200, "command": "git log -1", "exit_code": 128, "stdout": "", "stderr": "not a git repo"}
+{"type": "command_execution", "ts_ms": 250, "command": "git log -1", "exit_code": 128, "stdout": "", "stderr": "not a git repo"}
+{"type": "assistant_message", "ts_ms": 380, "content": "chore: update docs."}
+{"type": "usage", "ts_ms": 390, "input_tokens": 760, "output_tokens": 120, "total_tokens": 880}

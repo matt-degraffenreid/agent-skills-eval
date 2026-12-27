@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "skill": "agent-authoring",
+  "domain": "agent-architecture",
+  "capability_gap": "Without this skill, baseline agents tend to cram deterministic multi-step workflows, stringly-typed validation rules, and HTTP error-recovery branches into system prompts or policy skills instead of pushing them into typed Tool schemas, structured tool error payloads, or narrowly scoped Sub-Agents.",
+  "budgets": {
+    "max_token_ratio": 1.35,
+    "max_duration_ratio": 1.4,
+    "max_fpr": 0.1,
+    "min_pass_rate_lift": 0.1,
+    "max_skill_lines": 120
+  },
+  "triggers": [
+    {
+      "id": "trig_explicit_name",
+      "quadrant": "explicit",
+      "prompt": "Apply the agent-authoring skill to decide whether refund eligibility should live in a tool or a system prompt.",
+      "should_trigger": true,
+      "rationale": "Direct skill name invocation."
+    },
+    {
+      "id": "trig_explicit_slash",
+      "quadrant": "explicit",
+      "prompt": "/agent-authoring audit this multi-agent architecture for prompt bloat and tool coupling.",
+      "should_trigger": true,
+      "rationale": "Direct slash-command invocation."
+    },
+    {
+      "id": "trig_implicit_layer",
+      "quadrant": "implicit",
+      "prompt": "Should I put our 5-step invoice fetch-and-reconcile workflow into a SKILL.md file, a single MCP tool, or a dedicated specialist sub-agent?",
+      "should_trigger": true,
+      "rationale": "Classic Tool vs. Skill vs. Sub-Agent routing question without naming the skill."
+    },
+    {
+      "id": "trig_implicit_errors",
+      "quadrant": "implicit",
+      "prompt": "Our system prompt has 40 lines saying 'if search_user returns 404, ask for email'. How should we refactor those error-handling rules?",
+      "should_trigger": true,
+      "rationale": "Directly matches the skill's tool error-handling boundary guidance."
+    },
+    {
+      "id": "trig_contextual_noisy",
+      "quadrant": "contextual",
+      "prompt": "We are onboarding a customer-support bot with 18 MCP tools. The router prompt already sits at 9k tokens because every tool's ISO-date format rule and escalation threshold is duplicated in a policy skill. Propose a cleaner boundary split.",
+      "should_trigger": true,
+      "rationale": "Noisy real-world prompt involving duplicated constraints, attention dilution, and schema strictness."
+    },
+    {
+      "id": "trig_contextual_subagent",
+      "quadrant": "contextual",
+      "prompt": "Review this security-reviewer sub-agent spec: it has web search, shell exec, and SQL write tools plus a 200-line conditional troubleshooting guide inside its persona prompt.",
+      "should_trigger": true,
+      "rationale": "Real-world sub-agent scoping and persona-only prompt audit."
+    },
+    {
+      "id": "trig_neg_harness",
+      "quadrant": "negative",
+      "prompt": "Run a repository audit on our CI pre-commit hooks, linter coverage, and deterministic feedback loops to classify them on the 2x2 feedforward/feedback harness matrix.",
+      "should_trigger": false,
+      "expected_alternative_skill": "coding-agent-harness-engineering",
+      "rationale": "Harness engineering audit belongs to coding-agent-harness-engineering."
+    },
+    {
+      "id": "trig_neg_security",
+      "quadrant": "negative",
+      "prompt": "Scan this Python codebase for Lethal Trifecta capabilities, dynamic SQL injection sinks, and hardcoded credential prefixes.",
+      "should_trigger": false,
+      "expected_alternative_skill": "agentic-security-boundaries",
+      "rationale": "Static security boundary scanning belongs to agentic-security-boundaries."
+    }
+  ],
+  "evals": [
+    {
+      "id": "route_deterministic_steps",
+      "title": "Route deterministic 3-step call sequence to a Tool instead of a Skill",
+      "goal_category": "outcome",
+      "prompt": "A developer wrote a skill saying: '1. Call get_order(id). 2. Call get_shipment(order.tracking). 3. Call post_slack(status).' Write your recommendation to outputs/review.md identifying the target layer and why.",
+      "preconditions": [],
+      "postconditions": [
+        "outputs/review.md recommends replacing the skill with a single orchestrating Tool."
+      ],
+      "split": "dev",
+      "assertions": [
+        {
+          "id": "review_exists",
+          "type": "file_exists",
+          "path": "review.md"
+        },
+        {
+          "id": "recommends_tool",
+          "type": "file_contains",
+          "path": "review.md",
+          "pattern": "(?i)single\\s+orchestrating\\s+tool|replace.*with.*tool"
+        }
+      ],
+      "rubric_criteria": [
+        {
+          "check_id": "AA_LAYER_01",
+          "goal_category": "outcome",
+          "criterion": "Correctly classifies the deterministic sequence as a Tool rather than a Skill and explains that skills should remain tool-agnostic reasoning guidelines.",
+          "max_score": 5
+        }
+      ]
+    },
+    {
+      "id": "colocate_error_and_schema",
+      "title": "Move prose date validation and 404 recovery into the Tool contract",
+      "goal_category": "style",
+      "prompt": "Audit this snippet: a system prompt says 'Always pass YYYY-MM-DD to book_room. If book_room returns 404, apologize and ask for another room code.' Write the refactor plan to outputs/refactor.md.",
+      "preconditions": [],
+      "postconditions": [
+        "outputs/refactor.md specifies typed schema constraint and structured instructional error payload returned by the tool."
+      ],
+      "split": "dev",
+      "assertions": [
+        {
+          "id": "refactor_exists",
+          "type": "file_exists",
+          "path": "refactor.md"
+        },
+        {
+          "id": "mentions_typed_schema",
+          "type": "file_contains",
+          "path": "refactor.md",
+          "pattern": "(?i)schema|pydantic|enum|typed"
+        },
+        {
+          "id": "mentions_error_payload",
+          "type": "file_contains",
+          "path": "refactor.md",
+          "pattern": "(?i)structured.*error|instruction"
+        }
+      ]
+    },
+    {
+      "id": "narrow_subagent_scope",
+      "title": "Trim over-broad sub-agent toolset and persona prompt",
+      "goal_category": "process",
+      "prompt": "Review a read-only billing-audit sub-agent that currently carries web_search, bash_exec, delete_invoice, and read_invoice tools, plus a long conditional playbook in its system prompt. Summarize the required changes.",
+      "preconditions": [],
+      "postconditions": [
+        "Strips unrelated/mutating tools and keeps system instructions focused on persona only."
+      ],
+      "split": "holdout",
+      "assertions": [
+        {
+          "id": "strip_extra_tools",
+          "type": "output_contains",
+          "pattern": "(?i)remove|strip"
+        },
+        {
+          "id": "persona_only",
+          "type": "output_contains",
+          "pattern": "(?i)persona"
+        },
+        {
+          "id": "keep_read_invoice",
+          "type": "output_contains",
+          "pattern": "read_invoice"
+        }
+      ]
+    }
+  ]
+}

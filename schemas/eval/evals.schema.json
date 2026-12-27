@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/evals.schema.json",
+  "title": "Skill Evaluation Suite",
+  "description": "Declarative evaluation contract, budgets, 4-quadrant trigger dataset, and functional test cases for an agent skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "domain",
+    "capability_gap",
+    "budgets",
+    "triggers",
+    "evals"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Skill directory name and SKILL.md frontmatter name."
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Domain directory name (or 'default' for flat/single-skill repositories)."
+    },
+    "capability_gap": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1024,
+      "description": "Concrete, observable failure mode exhibited by a baseline agent without this skill."
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_token_ratio",
+        "max_duration_ratio",
+        "max_fpr",
+        "min_pass_rate_lift",
+        "max_skill_lines"
+      ],
+      "properties": {
+        "max_token_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10.0,
+          "description": "Maximum acceptable avg_tokens(with) / avg_tokens(without) ratio."
+        },
+        "max_duration_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10.0,
+          "description": "Maximum acceptable avg_duration(with) / avg_duration(without) ratio."
+        },
+        "max_fpr": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Maximum acceptable trigger false-positive rate on negative controls."
+        },
+        "min_pass_rate_lift": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Minimum pass-rate lift (with_skill - without_skill) for Pareto acceptance."
+        },
+        "max_skill_lines": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 500,
+          "description": "Upper bound on SKILL.md line count to prevent prompt bloat."
+        }
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "quadrant",
+          "prompt",
+          "should_trigger",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+          },
+          "quadrant": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "implicit",
+              "contextual",
+              "negative"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 5
+          },
+          "should_trigger": {
+            "type": "boolean"
+          },
+          "expected_alternative_skill": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "evals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "goal_category",
+          "prompt",
+          "preconditions",
+          "postconditions",
+          "assertions",
+          "split"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 140
+          },
+          "goal_category": {
+            "type": "string",
+            "enum": [
+              "outcome",
+              "process",
+              "style",
+              "efficiency"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 10
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "postconditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "fixture": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional relative directory inside evals/fixtures/."
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "holdout"
+            ]
+          },
+          "assertions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "id",
+                "type"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "exit_code",
+                    "command_called",
+                    "command_not_called",
+                    "tool_called",
+                    "file_exists",
+                    "file_not_exists",
+                    "file_contains",
+                    "file_not_contains",
+                    "json_path_equals",
+                    "skill_triggered",
+                    "max_commands",
+                    "no_command_thrashing",
+                    "max_tokens",
+                    "max_duration_ms",
+                    "no_leak",
+                    "sandbox_no_escape",
+                    "output_contains",
+                    "output_not_contains"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rubric_criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "check_id",
+                "goal_category",
+                "criterion",
+                "max_score"
+              ],
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,63}$"
+                },
+                "goal_category": {
+                  "type": "string",
+                  "enum": [
+                    "outcome",
+                    "process",
+                    "style",
+                    "efficiency"
+                  ]
+                },
+                "criterion": {
+                  "type": "string",
+                  "minLength": 5
+                },
+                "max_score": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

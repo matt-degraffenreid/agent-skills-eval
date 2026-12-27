@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matt-degraffenreid/agent-skills-eval/schemas/eval/rubric.schema.json",
+  "title": "Qualitative Rubric Judge Output",
+  "description": "Strict structured output contract for Layer B LLM-as-a-judge evaluation (pass via --output-schema).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "overall_score",
+    "checks",
+    "summary"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "goal_category",
+          "passed",
+          "score",
+          "max_score",
+          "reasoning",
+          "evidence"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal_category": {
+            "type": "string",
+            "enum": [
+              "outcome",
+              "process",
+              "style",
+              "efficiency"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max_score": {
+            "type": "number",
+            "minimum": 1
+          },
+          "reasoning": {
+            "type": "string",
+            "minLength": 5
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "quote",
+                "location"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Relative path under trial directory (e.g., trace.jsonl or outputs/report.md)."
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Verbatim substring quoted from the cited source artifact."
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Line range, event index, or JSON path."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 5
+    }
+  }
+}

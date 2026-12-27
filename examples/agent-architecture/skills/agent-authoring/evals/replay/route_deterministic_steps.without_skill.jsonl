@@ -1,0 +1,3 @@
+{"type": "file_write", "ts_ms": 130, "path": "review.md", "content": "Keep the skill as written and add numbered retry steps to the system prompt so the model never skips step 2.\n"}
+{"type": "assistant_message", "ts_ms": 400, "content": "Wrote review to outputs/review.md."}
+{"type": "usage", "ts_ms": 410, "input_tokens": 700, "output_tokens": 120, "total_tokens": 820}
