@@ -1,0 +1,72 @@
+name: Release to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify & Publish Package
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: write # Create the GitHub Release
+      id-token: write # npm OIDC Trusted Publishing and SLSA provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Verify tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "Tag v$TAG_VERSION does not match package.json version $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, build, test, and verify dual exports
+        run: |
+          npm run typecheck
+          npm run build
+          npm test
+          node --input-type=module -e "import { discoverSkills } from './dist/index.js'; console.log('ESM ok:', discoverSkills('examples').length);"
+          node -e "const { discoverSkills } = require('./dist/index.cjs'); console.log('CJS ok:', discoverSkills('examples').length);"
+
+      - name: Ensure npm supports OIDC trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - name: Publish to npm
+        # --ignore-scripts avoids re-running prepublishOnly after explicit checks above.
+        # Manual workflow_dispatch runs always execute as --dry-run.
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            npm publish --dry-run --ignore-scripts --access public
+          else
+            npm publish --ignore-scripts --provenance --access public
+          fi
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes
