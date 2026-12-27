@@ -1,0 +1,72 @@
+{
+  "name": "@matt-degraffenreid/agent-skills-eval",
+  "version": "0.1.0",
+  "description": "Zero-runtime-dependency TypeScript/Node.js evaluation framework (CLI + SDK) for AI agent skills adhering to agentskills.io and SKILL.md conventions.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "evaluation",
+    "benchmarking",
+    "llm-eval",
+    "skill-md",
+    "cli",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matt-degraffenreid/agent-skills-eval.git"
+  },
+  "homepage": "https://matt-degraffenreid.github.io/agent-skills-eval/",
+  "bugs": {
+    "url": "https://github.com/matt-degraffenreid/agent-skills-eval/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "bin": {
+    "agent-skills-eval": "./dist/bin/cli.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
