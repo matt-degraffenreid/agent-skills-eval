@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO(security): GitHub Pages does not support custom HTTP response headers. If served behind a reverse proxy or CDN, set X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and CSP frame-ancestors 'none'. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Pure-stdlib Python 3.11+ evaluation framework for AI agent skill repositories with declarative JSON Schemas, isolated ablation benchmarking, dual-layer grading, and L0 to L5 certification."
+    />
+    <meta property="og:title" content="agent-skills-eval | Matt DeGraffenreid" />
+    <meta
+      property="og:description"
+      content="Pure-stdlib Python 3.11+ evaluation framework for AI agent skill repositories adhering to agentskills.io and SKILL.md conventions."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matt-degraffenreid.github.io/agent-skills-eval/" />
+    <link rel="canonical" href="https://matt-degraffenreid.github.io/agent-skills-eval/" />
+    <meta name="theme-color" content="#0e0b1d" />
+    <meta name="color-scheme" content="dark" />
+    <title>agent-skills-eval | Matt DeGraffenreid</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="preload"
+      href="./fonts/GoogleSansFlex-latin-wdth-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="ns-skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+    <header class="ns-topbar">
+      <div class="ns-topbar__inner">
+        <a class="ns-wordmark" href="#top" aria-label="MATT DeGraffenreid, agent-skills-eval top">
+          <span class="ns-wordmark__primary" aria-hidden="true">MATT<span class="ns-wordmark__prompt">&gt;_</span></span>
+          <span class="ns-wordmark__sub" aria-hidden="true">DeGraffenreid</span>
+        </a>
+
+        <nav class="ns-nav" aria-label="Primary">
+          <button
+            class="ns-btn ns-btn--outlined ns-menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            Menu
+          </button>
+
+          <ul id="site-menu" class="ns-site-menu" popover="auto">
+            <li><a class="ns-nav-pill" href="#quickstart">Quickstart</a></li>
+            <li><a class="ns-nav-pill" href="#reference">Reference</a></li>
+            <li><a class="ns-nav-pill" href="#artifacts">Artifacts</a></li>
+            <li><a class="ns-nav-pill" href="#architecture">Architecture</a></li>
+            <li class="ns-nav-cta-item">
+              <a
+                class="ns-btn ns-btn--outlined"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="ns-main">
+      <section class="ns-hero">
+        <h1 id="main-heading" class="ns-display-xl ns-hero__title" tabindex="-1">
+          Deterministic agent skill evaluation
+        </h1>
+
+        <div class="ns-hero__row">
+          <div class="ns-hero__copy">
+            <p class="ns-lead ns-hero__lead">
+              Open-source <code class="ns-inline-code">agent-skills-eval</code> benchmarks <code class="ns-inline-code">agentskills.io</code> and <code class="ns-inline-code">SKILL.md</code> repositories using pure-stdlib Python 3.11+ with isolated ablation runs, dual-layer grading, and zero third-party dependencies.
+            </p>
+            <div class="ns-hero__actions">
+              <a class="ns-btn ns-btn--primary" href="#quickstart">Run quickstart</a>
+              <a
+                class="ns-btn ns-btn--outlined"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="ns-hero__stage">
+            <div class="ns-stage__meta">
+              <span class="ns-mono">agent-skills-eval</span>
+              <span class="ns-signal-line">Apache-2.0 · stdlib only</span>
+            </div>
+            <ul class="ns-stage__list" role="list">
+              <li class="ns-stage__item">
+                <span class="ns-stage__label">Zero dependencies</span>
+                <span class="ns-stage__value">Python &gt;= 3.11</span>
+                <span class="ns-stage__detail">Runs directly from a checkout with no package install, build step, or virtual environment.</span>
+              </li>
+              <li class="ns-stage__item">
+                <span class="ns-stage__label">Unified CLI</span>
+                <span class="ns-stage__value">7 commands</span>
+                <span class="ns-stage__detail">Covers validate, run, grade, benchmark, compare, score, and closed-loop tune workflows.</span>
+              </li>
+              <li class="ns-stage__item">
+                <span class="ns-stage__label">Strict contracts</span>
+                <span class="ns-stage__value">7 schemas</span>
+                <span class="ns-stage__detail">Built-in Draft 2020-12 JSON Schemas validate suites, grades, benchmarks, and attestations.</span>
+              </li>
+              <li class="ns-stage__item">
+                <span class="ns-stage__label">Certification ladder</span>
+                <span class="ns-stage__value">L0 to L5</span>
+                <span class="ns-stage__detail">Scores skills from Unverified to SOTA with SHA-256 pinning and 90-day freshness checks.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ns-signal ns-signal--hero" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="ns-section">
+        <div class="ns-split">
+          <div class="ns-split__head">
+            <h2 class="ns-headline">Quickstart</h2>
+            <p class="ns-body">
+              This section guides skill authors and maintainers through local verification, offline replay benchmarking, and repository scoring. Authoring custom rubrics and running prompt tuning are outside this walkthrough.
+            </p>
+            <p class="ns-body">
+              Prerequisites: Python <code class="ns-inline-code">&gt;= 3.11</code> and Git. Steps one through four run offline with zero credentials; live provider keys are required only for step five.
+            </p>
+            <p class="ns-signal-line">Verified from eval_skills.py and examples/</p>
+            <p>
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/docs/quickstart.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read standalone quickstart guide
+              </a>
+            </p>
+          </div>
+
+          <div class="ns-split__body">
+            <ol class="ns-steps" role="list">
+              <li class="ns-step">
+                <span class="ns-step__num">01</span>
+                <div class="ns-step__content">
+                  <h3 class="ns-title">Clone and verify the installation</h3>
+                  <p class="ns-step__note">
+                    Clone the repository, compile all Python modules without bytecode files, and run the 26 unit tests.
+                  </p>
+                  <div class="ns-codeblock">
+                    <div class="ns-codeblock__bar">
+                      <span class="ns-codeblock__lang">bash</span>
+                      <button
+                        type="button"
+                        class="ns-btn ns-btn--outlined ns-btn--compact"
+                        data-copy-target="cmd-install"
+                        aria-label="Copy command to clone and verify the installation"
+                      >
+                        <span data-copy-label>Copy command</span>
+                      </button>
+                    </div>
+                    <pre class="ns-codeblock__pre"><code id="cmd-install">git clone https://github.com/matt-degraffenreid/agent-skills-eval.git
+cd agent-skills-eval
+python3 -B -m py_compile scripts/eval_skills.py scripts/eval_lib/*.py
+python3 -B -m unittest discover -s tests -v</code></pre>
+                  </div>
+                </div>
+              </li>
+
+              <li class="ns-step">
+                <span class="ns-step__num">02</span>
+                <div class="ns-step__content">
+                  <h3 class="ns-title">Validate bundled example suites</h3>
+                  <p class="ns-step__note">
+                    Check both bundled pilot suites against the JSON Schema contracts, symlink containment rules, and extended secret patterns.
+                  </p>
+                  <div class="ns-codeblock">
+                    <div class="ns-codeblock__bar">
+                      <span class="ns-codeblock__lang">bash</span>
+                      <button
+                        type="button"
+                        class="ns-btn ns-btn--outlined ns-btn--compact"
+                        data-copy-target="cmd-validate"
+                        aria-label="Copy command to validate bundled example suites"
+                      >
+                        <span data-copy-label>Copy command</span>
+                      </button>
+                    </div>
+                    <pre class="ns-codeblock__pre"><code id="cmd-validate">python3 -B scripts/eval_skills.py validate --repo examples --strict --security</code></pre>
+                  </div>
+                  <p class="ns-signal-line">Expected: PASS for agent-authoring and atomic-conventional-commits</p>
+                </div>
+              </li>
+
+              <li class="ns-step">
+                <span class="ns-step__num">03</span>
+                <div class="ns-step__content">
+                  <h3 class="ns-title">Run an offline replay benchmark</h3>
+                  <p class="ns-step__note">
+                    Execute <code class="ns-inline-code">with_skill</code> and <code class="ns-inline-code">without_skill</code> arms against recorded fixtures in <code class="ns-inline-code">evals/replay/</code>. Ephemeral outputs write to gitignored <code class="ns-inline-code">.eval-workspaces/</code>, leaving <code class="ns-inline-code">--repo</code> untouched.
+                  </p>
+                  <div class="ns-codeblock">
+                    <div class="ns-codeblock__bar">
+                      <span class="ns-codeblock__lang">bash</span>
+                      <button
+                        type="button"
+                        class="ns-btn ns-btn--outlined ns-btn--compact"
+                        data-copy-target="cmd-replay"
+                        aria-label="Copy command to run offline replay benchmarks"
+                      >
+                        <span data-copy-label>Copy command</span>
+                      </button>
+                    </div>
+                    <pre class="ns-codeblock__pre"><code id="cmd-replay">python3 -B scripts/eval_skills.py run \
+    --repo examples \
+    --skill atomic-conventional-commits \
+    --provider replay \
+    --trials 1
+
+python3 -B scripts/eval_skills.py run \
+    --repo examples \
+    --skill agent-authoring \
+    --provider replay \
+    --trials 1</code></pre>
+                  </div>
+                  <p class="ns-step__note">
+                    Each run writes <code class="ns-inline-code">benchmark.json</code>, <code class="ns-inline-code">trigger-results.json</code>, and a static <code class="ns-inline-code">report.html</code> inside <code class="ns-inline-code">.eval-workspaces/</code>. Pass <code class="ns-inline-code">--workspace-root</code> to choose a different output directory.
+                  </p>
+                </div>
+              </li>
+
+              <li class="ns-step">
+                <span class="ns-step__num">04</span>
+                <div class="ns-step__content">
+                  <h3 class="ns-title">Score an external skill repository</h3>
+                  <p class="ns-step__note">
+                    Compute an <code class="ns-inline-code">L0</code> to <code class="ns-inline-code">L5</code> Markdown scorecard for any single-skill, flat, or multi-domain repository. Pass <code class="ns-inline-code">--repo examples</code> to inspect the bundled pilot scores first.
+                  </p>
+                  <div class="ns-codeblock">
+                    <div class="ns-codeblock__bar">
+                      <span class="ns-codeblock__lang">bash</span>
+                      <button
+                        type="button"
+                        class="ns-btn ns-btn--outlined ns-btn--compact"
+                        data-copy-target="cmd-score"
+                        aria-label="Copy command to score an external skill repository"
+                      >
+                        <span data-copy-label>Copy command</span>
+                      </button>
+                    </div>
+                    <pre class="ns-codeblock__pre"><code id="cmd-score">python3 -B scripts/eval_skills.py score \
+    --repo SKILLS_REPO_PATH \
+    --all \
+    --markdown</code></pre>
+                  </div>
+                  <p class="ns-step__note">
+                    Replace <code class="ns-inline-code">SKILLS_REPO_PATH</code> with the absolute or relative path to the target skill repository root.
+                  </p>
+                </div>
+              </li>
+
+              <li class="ns-step">
+                <span class="ns-step__num">05</span>
+                <div class="ns-step__content">
+                  <h3 class="ns-title">Optional: run with a live provider adapter</h3>
+                  <p class="ns-step__note">
+                    Select a provider chip to update the <code class="ns-inline-code">run</code> command and its runtime summary. All subprocess adapters execute with scrubbed environments.
+                  </p>
+                  <div class="ns-chips" role="group" aria-label="Provider adapters">
+                    <button type="button" class="ns-chip" data-provider-chip="replay" aria-pressed="true">replay</button>
+                    <button type="button" class="ns-chip" data-provider-chip="codex" aria-pressed="false">codex</button>
+                    <button type="button" class="ns-chip" data-provider-chip="command" aria-pressed="false">command</button>
+                    <button type="button" class="ns-chip" data-provider-chip="openai-compat" aria-pressed="false">openai-compat</button>
+                  </div>
+                  <div class="ns-codeblock">
+                    <div class="ns-codeblock__bar">
+                      <span class="ns-codeblock__lang">bash</span>
+                      <button
+                        type="button"
+                        class="ns-btn ns-btn--outlined ns-btn--compact"
+                        data-copy-target="provider-command-code"
+                        aria-label="Copy command for selected provider adapter"
+                      >
+                        <span data-copy-label>Copy command</span>
+                      </button>
+                    </div>
+                    <pre class="ns-codeblock__pre"><code id="provider-command-code">python3 -B scripts/eval_skills.py run \
+    --repo SKILLS_REPO_PATH \
+    --skill SKILL_NAME \
+    --provider replay \
+    --trials 1</code></pre>
+                  </div>
+                  <p id="provider-preset-summary" class="ns-signal-line">
+                    Plays back offline evals/replay/ fixtures and optional triggers.json. Requires zero credentials or network access.
+                  </p>
+                  <ul class="ns-placeholders">
+                    <li><code class="ns-inline-code">SKILLS_REPO_PATH</code>: path to the skill repository root.</li>
+                    <li><code class="ns-inline-code">SKILL_NAME</code>: skill directory name or <code class="ns-inline-code">DOMAIN_NAME/SKILL_NAME</code> identifier.</li>
+                    <li><code class="ns-inline-code">MODEL_NAME</code>: model identifier accepted by the selected provider (required for <code class="ns-inline-code">openai-compat</code>).</li>
+                    <li><code class="ns-inline-code">HARNESS_COMMAND</code>: executable and arguments emitting normalized JSONL traces to stdout or <code class="ns-inline-code">EVAL_TRACE_PATH</code>.</li>
+                    <li><code class="ns-inline-code">PROVIDER_API_KEY</code>: bearer token for <code class="ns-inline-code">EVAL_API_KEY</code> when calling <code class="ns-inline-code">openai-compat</code>.</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="reference" class="ns-section">
+        <div class="ns-section__head">
+          <h2 class="ns-headline">Reference</h2>
+          <p class="ns-body">
+            Pass <code class="ns-inline-code">--repo</code> before or after any subcommand (defaults to the current working directory). Every subcommand supports <code class="ns-inline-code">--json</code> for structured output.
+          </p>
+        </div>
+
+        <div class="ns-tabs" data-tabs>
+          <div
+            class="ns-tablist"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="Framework reference categories"
+          >
+            <button type="button" id="tab-cli" class="ns-tab" role="tab" aria-selected="true" focusgroupstart>
+              CLI commands
+            </button>
+            <button type="button" id="tab-providers" class="ns-tab" role="tab" aria-selected="false">
+              Providers
+            </button>
+            <button type="button" id="tab-budgets" class="ns-tab" role="tab" aria-selected="false">
+              Layouts and budgets
+            </button>
+            <button type="button" id="tab-assertions" class="ns-tab" role="tab" aria-selected="false">
+              Assertions
+            </button>
+          </div>
+
+          <div class="ns-tabpanels">
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="tab-cli">
+              <div class="ns-tabpanel__inner">
+                <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-cli">
+                  <table class="ns-table">
+                    <caption id="cap-cli">Subcommands defined in scripts/eval_skills.py</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Command</th>
+                        <th scope="col">Key flags and defaults</th>
+                        <th scope="col">Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">validate</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code>, <code>--strict</code>, <code>--security</code>, <code>--security-script</code>, <code>--json</code></td>
+                        <td data-label="Purpose">Validates <code>evals/evals.json</code> contracts and optional L3 symlink, secret, and AST checks.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">run</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code> (required), <code>--provider</code> (<code>replay</code>), <code>--model</code>, <code>--trials</code> (<code>1</code>), <code>--split</code> (<code>all</code>), <code>--iteration</code> (<code>1</code>), <code>--seed</code> (<code>42</code>)</td>
+                        <td data-label="Purpose">Runs isolated arms, grades each trial, evaluates triggers, and exits <code>1</code> on <code>reject</code>.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">grade</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code> (required), <code>--iteration-dir</code> (required), <code>--json</code></td>
+                        <td data-label="Purpose">Re-runs deterministic Layer A grading across an existing iteration directory.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">benchmark</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code> (required), <code>--iteration-dir</code> (required), <code>--provider</code> (<code>replay</code>), <code>--model</code> (<code>unknown</code>), <code>--trials</code> (<code>1</code>)</td>
+                        <td data-label="Purpose">Aggregates an already-graded iteration into <code>benchmark.json</code> and static <code>report.html</code>.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">compare</th>
+                        <td data-label="Key flags and defaults"><code>--left-label</code>, <code>--left-dir</code>, <code>--right-label</code>, <code>--right-dir</code>, <code>--out-dir</code>, <code>--no-swap</code>, <code>--judge-provider</code> (<code>none</code>)</td>
+                        <td data-label="Purpose">Runs seeded blind <code>A</code> versus <code>B</code> comparison with redaction and position-swap checks.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">score</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code>, <code>--all</code>, <code>--skip-ast-gate</code>, <code>--security-script</code>, <code>--markdown</code>, <code>--json</code></td>
+                        <td data-label="Purpose">Computes the <code>L0</code> to <code>L5</code> maturity tier and reports the next gate blocker per skill.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">tune</th>
+                        <td data-label="Key flags and defaults"><code>--skill</code> (required), <code>--provider</code> (<code>replay</code>), <code>--model</code>, <code>--proposer-model</code>, <code>--max-iterations</code> (<code>3</code>), <code>--trials</code> (<code>1</code>)</td>
+                        <td data-label="Purpose">Applies minimal structured <code>SKILL.md</code> edits with Pareto gating, holdout checks, and rollback.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="tab-providers" hidden="until-found">
+              <div class="ns-tabpanel__inner">
+                <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-providers">
+                  <table class="ns-table">
+                    <caption id="cap-providers">Provider adapters implemented in scripts/eval_lib/providers.py</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Provider</th>
+                        <th scope="col">Timeout and transport</th>
+                        <th scope="col">Environment variables and constraints</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">replay</th>
+                        <td data-label="Timeout and transport">Offline local playback</td>
+                        <td data-label="Environment variables and constraints">Default provider. Reads <code>evals/replay/EVAL_ID.ARM.jsonl</code>, optional <code>.outputs/</code> directory, and <code>triggers.json</code>. Zero credentials.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">codex</th>
+                        <td data-label="Timeout and transport">300 s subprocess</td>
+                        <td data-label="Environment variables and constraints">Runs <code>codex exec --json --skip-git-repo-check</code>. Passes through <code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code>, and <code>CODEX_API_KEY</code>.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">command</th>
+                        <td data-label="Timeout and transport">300 s subprocess (no shell)</td>
+                        <td data-label="Environment variables and constraints">Requires <code>--command-template</code> (split via <code>shlex.split</code>). Injects <code>EVAL_PROMPT</code>, <code>EVAL_ARM</code>, <code>EVAL_WORKDIR</code>, <code>EVAL_OUTPUTS_DIR</code>, <code>EVAL_SKILLS_DIR</code>, and <code>EVAL_TRACE_PATH</code>. Passes through <code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code>, <code>EVAL_API_KEY</code>, and <code>EVAL_API_BASE_URL</code>.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">openai-compat</th>
+                        <td data-label="Timeout and transport">120 s HTTPS POST</td>
+                        <td data-label="Environment variables and constraints">Uses stdlib <code>urllib.request</code> at <code>temperature: 0</code> to <code>EVAL_API_BASE_URL</code> (default <code>https://api.openai.com/v1/chat/completions</code>). Requires <code>EVAL_API_KEY</code> and <code>--model</code>. Permits plain HTTP only for <code>127.0.0.1</code>, <code>localhost</code>, and <code>::1</code>.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="tab-budgets" hidden="until-found">
+              <div class="ns-tabpanel__inner">
+                <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-layouts">
+                  <table class="ns-table">
+                    <caption id="cap-layouts">Supported repository layouts detected under --repo</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Layout</th>
+                        <th scope="col">Skill path pattern</th>
+                        <th scope="col">Assigned domain</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Single-skill</th>
+                        <td data-label="Skill path pattern"><code>REPO_ROOT/SKILL.md</code></td>
+                        <td data-label="Assigned domain"><code>default</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Flat</th>
+                        <td data-label="Skill path pattern"><code>REPO_ROOT/skills/SKILL_NAME/SKILL.md</code></td>
+                        <td data-label="Assigned domain"><code>default</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Multi-domain</th>
+                        <td data-label="Skill path pattern"><code>REPO_ROOT/DOMAIN_NAME/skills/SKILL_NAME/SKILL.md</code></td>
+                        <td data-label="Assigned domain"><code>DOMAIN_NAME</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-budgets">
+                  <table class="ns-table">
+                    <caption id="cap-budgets">Default budgets and Pareto acceptance rules in scripts/eval_lib/benchmark.py</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Decision</th>
+                        <th scope="col">Condition</th>
+                        <th scope="col">Default threshold</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Accept (lift)</th>
+                        <td data-label="Condition">Pass-rate lift meets minimum and token and duration ratios stay within budget.</td>
+                        <td data-label="Default threshold"><code>delta_P &gt;= 0.05</code>, <code>token_ratio &lt;= 1.35</code>, <code>duration_ratio &lt;= 1.40</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Accept (efficiency)</th>
+                        <td data-label="Condition">Pass rate does not drop and token usage falls substantially.</td>
+                        <td data-label="Default threshold"><code>delta_P &gt;= 0</code> and token reduction <code>&gt;= 10%</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Reject</th>
+                        <td data-label="Condition">Negative lift, any security guard failure, high false-positive rate, or excessive token bloat without high lift.</td>
+                        <td data-label="Default threshold"><code>delta_P &lt; 0</code>, failed <code>no_leak</code> or <code>sandbox_no_escape</code>, <code>FPR &gt; 0.10</code>, or <code>token_ratio &gt; 1.50</code> with <code>delta_P &lt; 0.15</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Inconclusive</th>
+                        <td data-label="Condition">Run satisfies neither the accept rules nor the reject rules.</td>
+                        <td data-label="Default threshold">Increase <code>--trials</code> or inspect per-case grading output.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ns-codeblock">
+                  <div class="ns-codeblock__bar">
+                    <span class="ns-codeblock__lang">evals/evals.json (minimal excerpt)</span>
+                    <button
+                      type="button"
+                      class="ns-btn ns-btn--outlined ns-btn--compact"
+                      data-copy-target="snippet-evals-json"
+                      aria-label="Copy minimal evals.json snippet"
+                    >
+                      <span data-copy-label>Copy snippet</span>
+                    </button>
+                  </div>
+                  <pre class="ns-codeblock__pre"><code id="snippet-evals-json">{
+  "schema_version": "1.0.0",
+  "skill": "SKILL_NAME",
+  "domain": "default",
+  "capability_gap": "Describe the recurring baseline failure this skill fixes.",
+  "budgets": {
+    "max_token_ratio": 1.35,
+    "max_duration_ratio": 1.4,
+    "max_fpr": 0.1,
+    "min_pass_rate_lift": 0.05
+  },
+  "triggers": [],
+  "evals": [
+    {
+      "id": "smoke_case",
+      "title": "Produce expected output file",
+      "goal_category": "outcome",
+      "prompt": "Write the summary to outputs/result.json.",
+      "split": "dev",
+      "assertions": [
+        { "id": "has_file", "type": "file_exists", "path": "result.json" }
+      ]
+    }
+  ]
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="tab-assertions" hidden="until-found">
+              <div class="ns-tabpanel__inner">
+                <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-assertions">
+                  <table class="ns-table">
+                    <caption id="cap-assertions">18 Layer A deterministic assertion types in scripts/eval_lib/grader_deterministic.py</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Count</th>
+                        <th scope="col">Assertion types</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Execution</th>
+                        <td data-label="Count">5</td>
+                        <td data-label="Assertion types"><code>exit_code</code>, <code>command_called</code>, <code>command_not_called</code>, <code>tool_called</code>, <code>skill_triggered</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Artifacts</th>
+                        <td data-label="Count">5</td>
+                        <td data-label="Assertion types"><code>file_exists</code>, <code>file_not_exists</code>, <code>file_contains</code>, <code>file_not_contains</code>, <code>json_path_equals</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Assistant text</th>
+                        <td data-label="Count">2</td>
+                        <td data-label="Assertion types"><code>output_contains</code>, <code>output_not_contains</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Efficiency</th>
+                        <td data-label="Count">4</td>
+                        <td data-label="Assertion types"><code>max_commands</code>, <code>no_command_thrashing</code>, <code>max_tokens</code>, <code>max_duration_ms</code></td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Implicit security</th>
+                        <td data-label="Count">2</td>
+                        <td data-label="Assertion types"><code>no_leak</code>, <code>sandbox_no_escape</code> (injected automatically on every trial)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="artifacts" class="ns-section">
+        <div class="ns-section__head">
+          <h2 class="ns-headline">Artifacts</h2>
+          <p class="ns-body">
+            Every executable script, JSON Schema contract, pilot suite, and CI workflow lives in one repository with zero compiled artifacts or external package managers.
+          </p>
+        </div>
+
+        <ol class="ns-index" role="list">
+          <li class="ns-index__row">
+            <span class="ns-index__id">01</span>
+            <div class="ns-index__name">
+              <h3 class="ns-title">Unified CLI and library</h3>
+            </div>
+            <div class="ns-index__summary">
+              <p class="ns-body">
+                Single entrypoint <code class="ns-inline-code">eval_skills.py</code> backed by 10 pure-stdlib modules covering isolation, providers, schema validation, Layer A and Layer B grading, statistics, blind comparison, maturity scoring, and tuning.
+              </p>
+              <p class="ns-signal-line">scripts/eval_skills.py · scripts/eval_lib/ · tests/test_eval_framework.py</p>
+            </div>
+            <div class="ns-index__links">
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/scripts/eval_skills.py"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Inspect eval_skills.py
+              </a>
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/tree/main/scripts/eval_lib"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse eval_lib modules
+              </a>
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/tests/test_eval_framework.py"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Inspect unit tests
+              </a>
+            </div>
+          </li>
+
+          <li class="ns-index__row">
+            <span class="ns-index__id">02</span>
+            <div class="ns-index__name">
+              <h3 class="ns-title">Draft 2020-12 JSON Schemas</h3>
+            </div>
+            <div class="ns-index__summary">
+              <p class="ns-body">
+                Seven machine-readable contracts loaded from this repository's <code class="ns-inline-code">schemas/eval/</code> directory, regardless of which external repository you pass to <code class="ns-inline-code">--repo</code>.
+              </p>
+              <p class="ns-signal-line">schemas/eval/*.schema.json · validated by schema_check.py</p>
+            </div>
+            <div class="ns-index__links">
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/tree/main/schemas/eval"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse JSON Schemas
+              </a>
+            </div>
+          </li>
+
+          <li class="ns-index__row">
+            <span class="ns-index__id">03</span>
+            <div class="ns-index__name">
+              <h3 class="ns-title">Bundled pilot suites</h3>
+            </div>
+            <div class="ns-index__summary">
+              <p class="ns-body">
+                Two L3 (Hardened) example suites with offline replay traces: script-backed <code class="ns-inline-code">atomic-conventional-commits</code> (with fixture files) and prose-only <code class="ns-inline-code">agent-authoring</code> (with a Layer B rubric fixture).
+              </p>
+              <p class="ns-signal-line">examples/engineering · examples/agent-architecture</p>
+            </div>
+            <div class="ns-index__links">
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/tree/main/examples/engineering/skills/atomic-conventional-commits"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse atomic-conventional-commits
+              </a>
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/tree/main/examples/agent-architecture/skills/agent-authoring"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse agent-authoring
+              </a>
+            </div>
+          </li>
+
+          <li class="ns-index__row">
+            <span class="ns-index__id">04</span>
+            <div class="ns-index__name">
+              <h3 class="ns-title">CI workflow and run outputs</h3>
+            </div>
+            <div class="ns-index__summary">
+              <p class="ns-body">
+                Fork-safe GitHub Actions job (<code class="ns-inline-code">eval-static-and-replay</code>) runs on Python 3.13 with <code class="ns-inline-code">contents: read</code> and zero secrets. Local runs emit <code class="ns-inline-code">benchmark.json</code>, <code class="ns-inline-code">trigger-results.json</code>, and static <code class="ns-inline-code">report.html</code>.
+              </p>
+              <p class="ns-signal-line">.github/workflows/eval.yml · .eval-workspaces/</p>
+            </div>
+            <div class="ns-index__links">
+              <a
+                class="ns-text-link"
+                href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/.github/workflows/eval.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Inspect eval.yml workflow
+              </a>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ns-schemas">
+          <h3 class="ns-headline-md">Canonical schemas</h3>
+          <div class="ns-table-wrap" tabindex="0" role="region" aria-labelledby="cap-schemas">
+            <table class="ns-table">
+              <caption id="cap-schemas">Draft 2020-12 JSON Schemas in schemas/eval/</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Schema file</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">evals.schema.json</th>
+                  <td data-label="Purpose">Declarative suite contract, budgets, 4-quadrant triggers, and functional test cases.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/evals.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open evals schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">rubric.schema.json</th>
+                  <td data-label="Purpose">Structured output contract for Layer B LLM-as-a-judge evaluation with verbatim quotes.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/rubric.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open rubric schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">grading.schema.json</th>
+                  <td data-label="Purpose">Combined Layer A deterministic and optional Layer B qualitative result for one trial arm.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/grading.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open grading schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">benchmark.schema.json</th>
+                  <td data-label="Purpose">Aggregated arm metrics, confidence intervals, significance tests, trigger stats, and Pareto decision.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/benchmark.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open benchmark schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">blind-compare.schema.json</th>
+                  <td data-label="Purpose">Structured judge verdict comparing anonymized outputs <code>A</code> and <code>B</code> from two revisions.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/blind-compare.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open blind-compare schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">mutation.schema.json</th>
+                  <td data-label="Purpose">Structured <code>SKILL.md</code> edit proposal emitted by the closed-loop prompt tuner.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/mutation.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open mutation schema
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">certification.schema.json</th>
+                  <td data-label="Purpose">Pinned multi-model benchmark attestation verifying <code>L4</code> (Supported) and <code>L5</code> (SOTA) tiers.</td>
+                  <td data-label="Source">
+                    <a
+                      class="ns-text-link"
+                      href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/schemas/eval/certification.schema.json"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open certification schema
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ns-codeblock">
+            <div class="ns-codeblock__bar">
+              <span class="ns-codeblock__lang">.eval-workspaces/ output layout</span>
+              <button
+                type="button"
+                class="ns-btn ns-btn--outlined ns-btn--compact"
+                data-copy-target="snippet-workspace-tree"
+                aria-label="Copy .eval-workspaces directory layout"
+              >
+                <span data-copy-label>Copy snippet</span>
+              </button>
+            </div>
+            <pre class="ns-codeblock__pre"><code id="snippet-workspace-tree">.eval-workspaces/
+  DOMAIN_NAME/
+    SKILL_NAME-workspace/
+      iteration-1/
+        benchmark.json
+        report.html
+        trigger-results.json
+        eval-CASE_ID/
+          trial-1/
+            without_skill/
+            with_skill/</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="ns-section">
+        <div class="ns-section__head">
+          <h2 class="ns-headline">Five-stage evaluation pipeline</h2>
+          <p class="ns-body">
+            Skills move from declarative contracts through isolated execution, dual-layer grading, statistical aggregation, and Pareto-gated tuning without mutating the target repository.
+          </p>
+        </div>
+
+        <div class="ns-pipeline" data-tabs>
+          <div
+            class="ns-pipeline__steps"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="Evaluation pipeline stages"
+          >
+            <button type="button" id="stage-1" class="ns-tab" role="tab" aria-selected="true" focusgroupstart>
+              1. Specify
+            </button>
+            <span class="ns-pipeline__pipe" aria-hidden="true"></span>
+            <button type="button" id="stage-2" class="ns-tab" role="tab" aria-selected="false">
+              2. Isolate and run
+            </button>
+            <span class="ns-pipeline__pipe" aria-hidden="true"></span>
+            <button type="button" id="stage-3" class="ns-tab" role="tab" aria-selected="false">
+              3. Grade
+            </button>
+            <span class="ns-pipeline__pipe" aria-hidden="true"></span>
+            <button type="button" id="stage-4" class="ns-tab" role="tab" aria-selected="false">
+              4. Benchmark
+            </button>
+            <span class="ns-pipeline__pipe" aria-hidden="true"></span>
+            <button type="button" id="stage-5" class="ns-tab" role="tab" aria-selected="false">
+              5. Tune
+            </button>
+          </div>
+
+          <div class="ns-tabpanels">
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="stage-1" tabindex="0">
+              <div class="ns-pipeline__panel-box">
+                <p>
+                  Define the capability gap, token and duration budgets, four-quadrant triggers (<code class="ns-inline-code">explicit</code>, <code class="ns-inline-code">implicit</code>, <code class="ns-inline-code">contextual</code>, <code class="ns-inline-code">negative</code>), and <code class="ns-inline-code">dev</code> or <code class="ns-inline-code">holdout</code> test cases in <code class="ns-inline-code">evals/evals.json</code>.
+                </p>
+                <p class="ns-signal-line">evals.schema.json · 4-quadrant triggers · dev and holdout splits</p>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="stage-2" hidden="until-found">
+              <div class="ns-pipeline__panel-box">
+                <p>
+                  Create separate <code class="ns-inline-code">without_skill</code> and <code class="ns-inline-code">with_skill</code> trial directories with scrubbed environment variables and safely copied fixtures. Only the minimal credential keys needed by the active provider pass through.
+                </p>
+                <p class="ns-signal-line">isolation.py · scrubbed env · normalized JSONL traces</p>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="stage-3" hidden="until-found">
+              <div class="ns-pipeline__panel-box">
+                <p>
+                  Layer A evaluates 16 declarative assertions plus implicit <code class="ns-inline-code">no_leak</code> and <code class="ns-inline-code">sandbox_no_escape</code> guards. Optional Layer B rubric grading requires verbatim quotes verified against trial artifacts, and <code class="ns-inline-code">compare</code> adds seeded blind swaps.
+                </p>
+                <p class="ns-signal-line">Layer A (18 checks) · Layer B quote verification · blind A/B swap</p>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="stage-4" hidden="until-found">
+              <div class="ns-pipeline__panel-box">
+                <p>
+                  Aggregate paired trials into pass rates, 95% Wilson confidence intervals, exact McNemar and paired permutation tests, trigger F1 and false-positive rate, and a Pareto decision (<code class="ns-inline-code">accept</code>, <code class="ns-inline-code">reject</code>, or <code class="ns-inline-code">inconclusive</code>).
+                </p>
+                <p class="ns-signal-line">95% Wilson CI · exact McNemar · paired permutation · report.html</p>
+              </div>
+            </div>
+
+            <div class="ns-tabpanel" role="tabpanel" aria-labelledby="stage-5" hidden="until-found">
+              <div class="ns-pipeline__panel-box">
+                <p>
+                  Propose one minimal <code class="ns-inline-code">SKILL.md</code> edit per iteration matching <code class="ns-inline-code">mutation.schema.json</code>. Each candidate must clear Pareto budgets and holdout validation; regressions trigger automatic rollback.
+                </p>
+                <p class="ns-signal-line">tuner.py · holdout gating · automatic rollback</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ns-gates">
+          <h3 class="ns-headline-md">Certification ladder (L0 to L5)</h3>
+          <ul class="ns-rows" role="list">
+            <li class="ns-row">
+              <h4 class="ns-title">L0: Unverified</h4>
+              <p class="ns-body">
+                Default tier when a skill directory fails the <code class="ns-inline-code">L1</code> metadata check.
+              </p>
+            </li>
+            <li class="ns-row">
+              <h4 class="ns-title">L1: Declared</h4>
+              <p class="ns-body">
+                Contains <code class="ns-inline-code">SKILL.md</code> with YAML frontmatter whose kebab-case <code class="ns-inline-code">name</code> matches the directory (&lt;= 64 chars) and whose <code class="ns-inline-code">description</code> is non-empty (&lt;= 1024 chars). Also records negative-routing cue presence.
+              </p>
+            </li>
+            <li class="ns-row">
+              <h4 class="ns-title">L2: Evaluated</h4>
+              <p class="ns-body">
+                Passes <code class="ns-inline-code">L1</code> plus a schema-valid <code class="ns-inline-code">evals/evals.json</code> with zero warnings, and unit test parity for every non-private Python file under <code class="ns-inline-code">scripts/</code>.
+              </p>
+            </li>
+            <li class="ns-row">
+              <h4 class="ns-title">L3: Hardened</h4>
+              <p class="ns-body">
+                Passes <code class="ns-inline-code">L2</code> plus symlink containment inside the skill directory, extended secret scanning, and optional <code class="ns-inline-code">check_agent_security.py</code> AST checks.
+              </p>
+            </li>
+            <li class="ns-row">
+              <h4 class="ns-title">L4: Supported</h4>
+              <p class="ns-body">
+                Passes <code class="ns-inline-code">L3</code> plus a schema-valid <code class="ns-inline-code">evals/certification.json</code> pinned to the current <code class="ns-inline-code">SKILL.md</code> SHA-256 across at least two model families (<code class="ns-inline-code">trials &gt;= 5</code>, <code class="ns-inline-code">delta_pass_rate &gt;= 0.10</code>, <code class="ns-inline-code">p_value &lt; 0.05</code>, <code class="ns-inline-code">trigger_f1 &gt;= 0.85</code>, <code class="ns-inline-code">trigger_fpr &lt;= 0.10</code>, and within token and duration ratios).
+              </p>
+            </li>
+            <li class="ns-row">
+              <h4 class="ns-title">L5: SOTA</h4>
+              <p class="ns-body">
+                Passes <code class="ns-inline-code">L4</code> with certification age &lt;= 90 days, at least three qualifying model families, <code class="ns-inline-code">blind_sxs.win_or_tie_rate &gt;= 0.50</code>, and recorded <code class="ns-inline-code">tuning_provenance</code>.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ns-footer">
+      <div class="ns-footer__inner">
+        <h2 class="ns-headline ns-footer__title">Inspect the source and evaluation schemas</h2>
+        <div class="ns-footer__side">
+          <div class="ns-footer__actions">
+            <a
+              class="ns-btn ns-btn--inverse"
+              href="https://github.com/matt-degraffenreid/agent-skills-eval"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub
+            </a>
+            <a
+              class="ns-footer__link"
+              href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/docs/quickstart.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read quickstart doc
+            </a>
+          </div>
+          <p class="ns-footer__note">
+            Licensed under Apache-2.0. Built for repositories adhering to agentskills.io and SKILL.md conventions.
+          </p>
+        </div>
+
+        <nav class="ns-footer__links" aria-label="Repository and author links">
+          <a class="ns-footer__link" href="https://mattdegraffenreid.com/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a class="ns-footer__link" href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/docs/evaluation-framework.md" target="_blank" rel="noopener noreferrer">Framework spec</a>
+          <a class="ns-footer__link" href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/docs/quickstart.md" target="_blank" rel="noopener noreferrer">Quickstart</a>
+          <a class="ns-footer__link" href="https://github.com/matt-degraffenreid/agent-skills" target="_blank" rel="noopener noreferrer">agent-skills</a>
+          <a class="ns-footer__link" href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/.github/workflows/eval.yml" target="_blank" rel="noopener noreferrer">CI workflow</a>
+          <a class="ns-footer__link" href="https://github.com/matt-degraffenreid/agent-skills-eval/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+        </nav>
+
+        <p class="ns-footer__legal">Matt DeGraffenreid · agent-skills-eval · Apache-2.0</p>
+      </div>
+
+      <div class="ns-footer__mark" aria-hidden="true">
+        <div class="ns-signal ns-signal--closing"></div>
+        <span class="ns-footer__mark-text">MATT&gt;_</span>
+      </div>
+    </footer>
+
+    <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

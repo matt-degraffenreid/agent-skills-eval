@@ -2,6 +2,8 @@
 
 Pure-stdlib Python 3.11+ evaluation framework for AI agent skill repositories adhering to the `agentskills.io` and `SKILL.md` conventions.
 
+Project site: [GitHub Pages project site](https://matt-degraffenreid.github.io/agent-skills-eval/) · [Quickstart guide](docs/quickstart.md)
+
 Zero third-party dependencies. Run directly from a checkout against any skill repository using `--repo` (defaults to the current working directory).
 
 ## Features
@@ -26,6 +28,8 @@ Pass `--repo <path>` before or after any subcommand:
 Ephemeral run artifacts are written to `.eval-workspaces/` inside your current working directory (override with `--workspace-root`), leaving external `--repo` targets untouched. Built-in schemas always load from this repository's `schemas/eval/` directory.
 
 ## Quick Start
+
+For prerequisites, expected output, live provider commands, and troubleshooting, see [docs/quickstart.md](docs/quickstart.md).
 
 ```bash
 # Validate bundled example suites (including L3 security checks)
