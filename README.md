@@ -32,7 +32,7 @@ Ephemeral run artifacts are written to `.eval-workspaces/` inside your current w
 Requires Node.js >= 20.0.0.
 
 ```bash
-npm install -g @matt-degraffenreid/agent-skills-eval
+npm install -g @degraffenreid.io/agent-skills-eval
 
 # Validate bundled example suites (including L3 security checks)
 agent-skills-eval validate --repo examples --strict --security
@@ -51,7 +51,7 @@ agent-skills-eval score --repo /path/to/agent-skills --all --markdown
 SDK usage (ESM or CommonJS):
 
 ```ts
-import { runSkillEval, validateRepo } from '@matt-degraffenreid/agent-skills-eval';
+import { runSkillEval, validateRepo } from '@degraffenreid.io/agent-skills-eval';
 
 const validation = validateRepo('./examples', { strict: true, security: true });
 const { report } = await runSkillEval({

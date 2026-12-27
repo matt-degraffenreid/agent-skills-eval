@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-/** Public SDK exports for `@matt-degraffenreid/agent-skills-eval`. */
+/** Public SDK exports for `@degraffenreid.io/agent-skills-eval`. */
 
 export * from './types/index.js';
 export {
