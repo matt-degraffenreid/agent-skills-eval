@@ -1,6 +1,6 @@
 {
   "name": "@degraffenreid.io/agent-skills-eval",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-runtime-dependency TypeScript/Node.js evaluation framework (CLI + SDK) for AI agent skills adhering to agentskills.io and SKILL.md conventions.",
   "license": "Apache-2.0",
   "type": "module",
