@@ -1,9 +1,9 @@
-name: Release Please & Publish to npm
+name: Release & Publish to npm
 
 on:
   push:
-    branches:
-      - main
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -14,33 +14,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release-please:
-    name: Release Please
-    if: github.event_name == 'push'
+  verify:
+    name: Verify Package
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@v5
-
-  publish:
-    name: Verify & Publish Package
-    needs: release-please
-    if: ${{ always() && !cancelled() && ((needs.release-please.result == 'success' && needs.release-please.outputs.release_created == 'true') || github.event_name == 'workflow_dispatch') }}
-    runs-on: ubuntu-latest
-    environment: npm-release
-    permissions:
-      contents: read
-      id-token: write # npm OIDC Trusted Publishing and SLSA provenance
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || needs.release-please.outputs.tag_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -48,9 +26,9 @@ jobs:
           cache: "npm"
 
       - name: Verify tag matches package.json version
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         env:
-          TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
+          TAG_NAME: ${{ github.ref_name }}
         run: |
           TAG_VERSION="${TAG_NAME#v}"
           PKG_VERSION="$(node -p "require('./package.json').version")"
@@ -70,17 +48,46 @@ jobs:
           node --input-type=module -e "import { discoverSkills } from './dist/index.js'; console.log('ESM ok:', discoverSkills('examples').length);"
           node -e "const { discoverSkills } = require('./dist/index.cjs'); console.log('CJS ok:', discoverSkills('examples').length);"
 
+      - name: Dry-run npm publish
+        if: github.event_name == 'workflow_dispatch'
+        run: npm publish --dry-run --ignore-scripts --access public
+
+  publish:
+    name: Publish to npm & GitHub Release
+    needs: verify
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: write # create GitHub Release
+      id-token: write # npm OIDC Trusted Publishing and SLSA provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
       - name: Ensure npm supports OIDC trusted publishing
         run: |
           npm install -g npm@latest
           npm --version
 
       - name: Publish to npm
-        # --ignore-scripts avoids re-running prepublishOnly after explicit checks above.
-        # Manual workflow_dispatch runs always execute as --dry-run.
+        # --ignore-scripts avoids re-running prepublishOnly after verify job checks.
+        run: npm publish --ignore-scripts --provenance --access public
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            npm publish --dry-run --ignore-scripts --access public
-          else
-            npm publish --ignore-scripts --provenance --access public
+          if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release create "$TAG_NAME" --generate-notes
           fi
